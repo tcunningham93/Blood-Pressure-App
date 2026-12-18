@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#009dc4">
+    <title>BP Buddy — Blood pressure, made clearer</title>
+    <link rel="stylesheet" href="css/bp-buddy.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#home" onclick="return navigate('home')">
+          <span class="brandmark">♥</span>
+          <span>BP Buddy</span>
+        </a>
+        <div class="top-actions">
+          <span id="headerName" class="muted small">
+          </span>
+          <button id="logoutBtn" class="btn secondary hidden" onclick="logout()">Lock</button>
+        </div>
+      </header>
+      <main>
+        <section class="page active" id="home">
+          <div class="login-wrap">
+            <div class="login-head">
+              <div class="eyebrow">Your personal blood pressure log</div>
+              <h1>Welcome back.</h1>
+              <p class="muted">A clearer picture of your heart health starts here.</p>
+            </div>
+            <div class="card login-card">
+              <form id="loginForm">
+                <div class="field">
+                  <label for="passcode">Password</label>
+                  <input id="passcode" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>
+                <div class="keypad" aria-label="Number keypad">
+                  <button class="key" type="button" data-key="1">1</button>
+                  <button class="key" type="button" data-key="2">2</button>
+                  <button class="key" type="button" data-key="3">3</button>
+                  <button class="key" type="button" data-key="4">4</button>
+                  <button class="key" type="button" data-key="5">5</button>
+                  <button class="key" type="button" data-key="6">6</button>
+                  <button class="key" type="button" data-key="7">7</button>
+                  <button class="key" type="button" data-key="8">8</button>
+                  <button class="key" type="button" data-key="9">9</button>
+                  <button class="key" type="button" data-key="clear">Clear</button>
+                  <button class="key" type="button" data-key="0">0</button>
+                  <button class="key" type="button" data-key="back">⌫</button>
+                </div>
+                <button class="btn full" type="submit">Unlock BP Buddy <span>→</span>
+                </button>
+              </form>
+              <p id="loginHint" class="alert-note">First time here? Use the starter password <strong>2345</strong>, then update your profile and password.</p>
+              <p class="alert-note">This demo stores information in this browser on this device.</p>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="menu">
+          <div class="hero">
+            <div class="eyebrow">Your overview</div>
+            <h1 id="greeting">Your health, at a glance.</h1>
+            <p>Keep your readings together and bring a useful history to your next care visit.</p>
+          </div>
+          <div id="latestSummary" class="card">
+          </div>
+          <div class="grid menu-grid">
+            <a href="#profile" class="card menu-card" onclick="return navigate('profile')">
+              <div>
+                <div class="icon">◎</div>
+                <h3>Personal information</h3>
+                <p>Update your name, birth date, insurance number, or password.</p>
+              </div>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="#readings" class="card menu-card" onclick="return navigate('readings')">
+              <div>
+                <div class="icon">＋</div>
+                <h3>Blood pressure readings</h3>
+                <p>Record and review your blood pressure and pulse.</p>
+              </div>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="#recommendations" class="card menu-card" onclick="return navigate('recommendations')">
+              <div>
+                <div class="icon">✳</div>
+                <h3>Recommendations</h3>
+                <p>See general guidance based on your latest reading.</p>
+              </div>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="#graph" class="card menu-card" onclick="return navigate('graph')">
+              <div>
+                <div class="icon">⌁</div>
+                <h3>History graph</h3>
+                <p>See systolic and diastolic trends over time.</p>
+              </div>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
+          <div class="card" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px">
+            <div>
+              <h3 style="margin-bottom:3px">Sync your records</h3>
+              <p class="small muted" style="margin:0">Connect to your care team's server when you have its address.</p>
+            </div>
+            <a class="btn secondary" href="#sync" onclick="return navigate('sync')">Set up sync →</a>
+          </div>
+        </section>
+        <section class="page" id="profile">
+          <div class="backline">
+            <button class="btn ghost" onclick="navigate('menu')">← Menu</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Your account</div>
+              <h2>Personal information</h2>
+              <p class="muted">Your details stay in this browser unless you choose to sync.</p>
+            </div>
+          </div>
+          <div class="card">
+            <form id="profileForm">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" required autocomplete="given-name">
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" required autocomplete="family-name">
+                </div>
+                <div class="field">
+                  <label for="dob">Date of birth</label>
+                  <input id="dob" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="insurance">Health insurance card number</label>
+                  <input id="insurance" autocomplete="off" placeholder="Card number" required>
+                </div>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--line);margin:12px 0 22px">
+              <h3>Change password</h3>
+              <p class="small muted">Leave these blank to keep your current password.</p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="newPassword">New password</label>
+                  <input id="newPassword" type="password" autocomplete="new-password" minlength="4" placeholder="At least 4 characters">
+                </div>
+                <div class="field">
+                  <label for="confirmPassword">Confirm new password</label>
+                  <input id="confirmPassword" type="password" autocomplete="new-password" minlength="4">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit">Save information</button>
+                <span id="profileMessage" class="small muted">
+                </span>
+              </div>
+            </form>
+          </div>
+          <p class="footer">Insurance details are sensitive. This browser-only demo does not encrypt saved data.</p>
+        </section>
+        <section class="page" id="readings">
+          <div class="backline">
+            <button class="btn ghost" onclick="navigate('menu')">← Menu</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Your log</div>
+              <h2>Blood pressure readings</h2>
+              <p class="muted">Record each measurement with its date and time.</p>
+            </div>
+            <button class="btn" onclick="showReadingForm()">＋ Add reading</button>
+          </div>
+          <div class="card">
+            <div id="readingFormWrap" class="hidden">
+              <form id="readingForm">
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="readingDate">Date and time</label>
+                    <input id="readingDate" type="datetime-local" required>
+                  </div>
+                  <div class="field">
+                    <label for="systolic">Systolic (top number)</label>
+                    <input id="systolic" type="number" min="50" max="300" required placeholder="e.g. 120">
+                  </div>
+                  <div class="field">
+                    <label for="diastolic">Diastolic (bottom number)</label>
+                    <input id="diastolic" type="number" min="30" max="200" required placeholder="e.g. 80">
+                  </div>
+                  <div class="field">
+                    <label for="pulse">Pulse (optional)</label>
+                    <input id="pulse" type="number" min="25" max="250" placeholder="beats per minute">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="readingNotes">Notes (optional)</label>
+                  <textarea id="readingNotes" placeholder="For example: morning reading, before medication">
+                  </textarea>
+                </div>
+                <div class="form-actions">
+                  <button class="btn" type="submit">Save reading</button>
+                  <button class="btn secondary" type="button" onclick="hideReadingForm()">Cancel</button>
+                </div>
+              </form>
+              <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+            </div>
+            <div id="readingTable">
+            </div>
+          </div>
+        </section>
+        <section class="page" id="recommendations">
+          <div class="backline">
+            <button class="btn ghost" onclick="navigate('menu')">← Menu</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Reading guidance</div>
+              <h2>Recommendations</h2>
+              <p class="muted">General information based on your latest saved reading.</p>
+            </div>
+            <button class="btn secondary" onclick="navigate('readings')">＋ Add a reading</button>
+          </div>
+          <div id="adviceContent">
+          </div>
+          <div class="notice small" style="margin-top:18px">
+            <strong>Please remember:</strong> BP Buddy is an informational tracker, not a medical device or a diagnosis. Follow your clinician's advice and do not change medication based on this app.</div>
+          <p class="footer">Guidance follows the American Heart Association's adult blood pressure categories. Individual targets may differ.</p>
+        </section>
+        <section class="page" id="graph">
+          <div class="backline">
+            <button class="btn ghost" onclick="navigate('menu')">← Menu</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Your trends</div>
+              <h2>Blood pressure history</h2>
+              <p class="muted">Each dot is a saved reading, in date order.</p>
+            </div>
+            <button class="btn secondary" onclick="navigate('readings')">View readings</button>
+          </div>
+          <div class="card">
+            <div id="graphEmpty" class="empty hidden">Add at least one reading to see your graph.</div>
+            <div class="chartbox">
+              <canvas id="bpChart" aria-label="Blood pressure readings over time">
+              </canvas>
+            </div>
+            <div class="legend">
+              <span>
+                <i class="dot" style="background:#009dc4">
+                </i>Systolic</span>
+              <span>
+                <i class="dot" style="background:#7e9298">
+                </i>Diastolic</span>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="sync">
+          <div class="backline">
+            <button class="btn ghost" onclick="navigate('menu')">← Menu</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Records connection</div>
+              <h2>Sync to server</h2>
+              <p class="muted">Send your profile and readings to a server you trust.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Server settings</h3>
+              <form id="syncForm">
+                <div class="field">
+                  <label for="syncEndpoint">Server endpoint</label>
+                  <input type="url" id="syncEndpoint" placeholder="https://your-server.example/api/bp-records">
+                  <p class="helper">Ask your care team or administrator for the correct address.</p>
+                </div>
+                <div class="field">
+                  <label for="syncToken">Access token (optional)</label>
+                  <input type="password" id="syncToken" autocomplete="off" placeholder="Bearer token">
+                </div>
+                <button class="btn" type="submit">Save connection</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="sync-state">
+                <span id="syncDot" class="status-dot">
+                </span>
+                <strong id="syncStatus">Not connected</strong>
+              </div>
+              <p id="syncDetail" class="small muted" style="margin:14px 0 20px">No server endpoint has been saved.</p>
+              <button class="btn full" onclick="syncNow()">Sync records now</button>
+              <p class="helper" style="margin-top:14px">Sync sends your profile and complete reading history using HTTPS when available.</p>
+            </div>
+          </div>
+          <div class="notice warn small" style="margin-top:18px">Only sync to a server approved by your healthcare provider. The receiving server must accept a JSON POST request. Your password is never sent.</div>
+        </section>
+      </main>
+      <footer class="footer">BP Buddy · Keep a log to discuss with your healthcare professional.</footer>
+    </div>
+    <script src="scripts/bp-buddy.js">
+    </script>
+  </body>
+</html>
